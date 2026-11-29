@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>The Mamba Mentality Mindset Handbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Reset and prevent unintended horizontal scroll or bounce */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #050507;
+      color: #F4F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle snakeskin-inspired micro-grid texture for the cover and background */
+    .mamba-scales {
+      background-color: #0B0B0E;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(85, 37, 131, 0.28) 0%, transparent 62%),
+        radial-gradient(circle at 85% 95%, rgba(253, 185, 39, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 10px);
+    }
+
+    /* Gold foil gradient text treatment */
+    .gold-foil {
+      background: linear-gradient(135deg, #FFF1B8 0%, #FDB927 45%, #D4900B 80%, #FFE28A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Safe area spacing for iPhone notches and home bar */
+    .reader-shell {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Page transition animations */
+    @keyframes slideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(22px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-22px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .anim-next {
+      animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-prev {
+      animation: slideInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle pulse hint for first-time tap guidance */
+    @keyframes gentleNudge {
+      0%, 100% { transform: translateX(0); opacity: 0.85; }
+      50% { transform: translateX(4px); opacity: 1; }
+    }
+    .nudge-right {
+      animation: gentleNudge 1.8s ease-in-out infinite;
+    }
+
+    /* Custom slim scrollbar for dense pages like TOC on smaller iPhones (e.g., iPhone SE) */
+    .page-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(253, 185, 39, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Tap flash indicator overlay */
+    .tap-flash {
+      pointer-events: none;
+      transition: opacity 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center">
+
+  <!-- Main iPhone-proportioned Reader Container (max-w-[430px] fits iPhone 14/15/16 Pro Max and scales smoothly down to iPhone SE) -->
+  <main id="reader-container" class="reader-shell relative w-full max-w-[430px] h-[100dvh] sm:h-[94dvh] sm:max-h-[880px] sm:rounded-[38px] sm:border sm:border-zinc-800/90 sm:shadow-[0_25px_70px_rgba(0,0,0,0.85)] bg-[#0B0B0E] flex flex-col overflow-hidden select-none">
+
+    <!-- Top Progress Bar & Header Chrome -->
+    <header class="shrink-0 px-5 pt-3 pb-2 z-20 bg-[#0B0B0E]/95 backdrop-blur-sm">
+      <!-- Segmented / Smooth Gold Progress Track -->
+      <div class="w-full h-1 bg-zinc-800/90 rounded-full overflow-hidden mb-2.5">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#552583] via-[#9333EA] to-[#FDB927] transition-all duration-300 ease-out rounded-full" style="width: 3.33%;"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs tracking-wider uppercase">
+        <button id="btn-toc-top" type="button" class="flex items-center gap-1.5 text-zinc-400 hover:text-[#FDB927] active:scale-95 transition py-1 px-1.5 -ml-1.5 rounded-lg" aria-label="Open Contents">
+          <svg class="w-4 h-4 text-[#FDB927]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h12M4 18h16" />
+          </svg>
+          <span id="header-chapter-label" class="font-semibold text-[11px] truncate max-w-[190px]">Cover</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="header-page-counter" class="font-mono text-[11px] text-zinc-400 bg-zinc-900/90 border border-zinc-800 px-2.5 py-0.5 rounded-full">01 / 30</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Visual Tap Zone Edge Flashes (Subtle feedback when tapping left or right edge) -->
+    <div id="flash-left" class="tap-flash opacity-0 absolute inset-y-14 left-0 w-14 bg-gradient-to-r from-[#552583]/30 to-transparent z-10"></div>
+    <div id="flash-right" class="tap-flash opacity-0 absolute inset-y-14 right-0 w-14 bg-gradient-to-l from-[#FDB927]/20 to-transparent z-10"></div>
+
+    <!-- Interactive Page Viewport (Handles left/right tap & swipe gestures) -->
+    <section id="page-viewport" class="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
+      <div id="page-stage" class="flex-1 min-h-0 w-full overflow-y-auto page-scroll px-6 py-3 flex flex-col justify-between">
+        <!-- Dynamic Page Content Injected Here -->
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar (Accessible thumb-zone controls) -->
+    <footer class="shrink-0 px-5 py-3 z-20 bg-[#0B0B0E]/95 border-t border-zinc-900 flex items-center justify-between gap-2">
+      <button id="btn-prev" type="button" class="flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800/80 text-zinc-300 text-xs font-semibold active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition" aria-label="Previous Page">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Prev</span>
+      </button>
+
+      <button id="btn-toc-bottom" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#141419] border border-zinc-800/80 text-center text-xs font-medium text-zinc-300 hover:border-[#552583] active:scale-98 transition truncate">
+        <span class="text-[#FDB927] mr-1">◆</span> Chapters &amp; Index
+      </button>
+
+      <button id="btn-next" type="button" class="flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#552583] to-[#6B21A8] border border-[#FDB927]/30 text-white text-xs font-semibold shadow-md active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition" aria-label="Next Page">
+        <span>Next</span>
+        <svg class="w-4 h-4 text-[#FDB927]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+
+    <!-- Slide-up Table of Contents Drawer -->
+    <div id="toc-drawer" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-md flex flex-col justify-end transition-opacity">
+      <div class="bg-[#121217] border-t border-zinc-800 rounded-t-3xl max-h-[84dvh] flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-6 pt-4 pb-3 border-b border-zinc-800/90 flex items-center justify-between shrink-0">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FDB927]">Quick Navigation</p>
+            <h2 class="text-lg font-bold text-white">Handbook Index (30 Pages)</h2>
+          </div>
+          <button id="btn-close-toc" type="button" class="p-2 rounded-full bg-zinc-900 text-zinc-400 hover:text-white active:scale-90 transition" aria-label="Close Index">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="toc-drawer-list" class="p-4 overflow-y-auto page-scroll space-y-1.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * THE MAMBA MENTALITY MINDSET HANDBOOK
+     * Mobile-first 30-page interactive flipbook engineered for iPhone viewports.
+     * Supports tap-left / tap-right navigation, swipe gestures, keyboard arrows,
+     * an editable friend dedication note, and a persistent 30-day grit tracker.
+     */
+
+    // =========================================================================
+    // 1. BOOK CONTENT DATA (30 DISTINCT PAGES)
+    // =========================================================================
+
+    const PRINCIPLES = [
+      // PART I: EMBRACING THE STORM (Pages 4 - 8)
+      {
+        part: "Part I • Embracing the Storm",
+        num: "01",
+        title: "Fall in Love with the Grind",
+        maxim: "True fulfillment isn't waiting at the finish line—it lives in the quiet, unglamorous work you do when nobody is watching.",
+        reflection: "When life gets heavy, it is natural to wish you could skip straight to the part where everything feels easy again. Yet real strength is built inside the storm itself. Every morning you choose to get up, breathe, and take one honest step forward adds steel to your foundation.",
+        rep: "Pick one small task you have been putting off today and spend 15 focused minutes moving it forward."
+      },
+      {
+        part: "Part I • Embracing the Storm",
+        num: "02",
+        title: "Storm Clouds Never Stay Forever",
+        maxim: "Heavy weather can block the sun for a season, but a competitor never abandons the court because of rain.",
+        reflection: "Pain plays a trick on your mind by convincing you that how you feel today is how you will feel forever. It isn't. Think back to the hardest season you survived a few years ago—at the time it felt permanent, yet you outlasted it. Stay in the game long enough for the sky to clear.",
+        rep: "Write down two hard moments you have already survived in your life and remind yourself what got you through them."
+      },
+      {
+        part: "Part I • Embracing the Storm",
+        num: "03",
+        title: "Turn Pain into High-Grade Fuel",
+        maxim: "Pressure, heartbreak, and doubt carry massive energy—decide whether that energy crushes you or powers your engine.",
+        reflection: "You do not have to pretend that what you are going through doesn't hurt. Feel the weight honestly, then put that emotion to work. Channel frustration into taking care of your body, sharpening your mind, and building something stronger out of the ashes.",
+        rep: "The next time frustration hits today, convert it into 20 pushups, a brisk walk, or a page of honest journaling."
+      },
+      {
+        part: "Part I • Embracing the Storm",
+        num: "04",
+        title: "Failure Is Just Game Film",
+        maxim: "A missed shot is never a verdict on your worth; it is simply data showing you how to adjust your mechanics.",
+        reflection: "After a tough loss, great competitors don't hide from the replay screen out of shame—they study it with calm curiosity. Separate what happened from who you are. You experienced a setback; you are not a failure. Extract the lesson and step back onto the floor.",
+        rep: "Look at one recent disappointment objectively: name one thing you learned from it, then let the guilt go."
+      },
+      {
+        part: "Part I • Embracing the Storm",
+        num: "05",
+        title: "Keep Taking Your Shot",
+        maxim: "Going 0-for-9 means you let fear talk you out of the game; going 0-for-30 means you never stopped believing.",
+        reflection: "When confidence gets bruised, the instinct is to retreat into safety and stop trying. Don't let a rough stretch convince you to stop showing up for your own life. Keep taking your shot—even if your hands are shaking.",
+        rep: "Do one bold or uncomfortable thing today without waiting until you 'feel ready.'"
+      },
+
+      // PART II: RELENTLESS WORK & PROCESS (Pages 9 - 13)
+      {
+        part: "Part II • Relentless Work & Process",
+        num: "06",
+        title: "Win the Unseen Hours",
+        maxim: "Poise under bright lights is never improvised—it is earned in empty rooms at 4:00 AM when nobody is clapping.",
+        reflection: "When you are going through a quiet or lonely chapter, treat it like your private training camp. Nobody may see how hard you are working just to hold things together right now. Honor your standards anyway. Every unseen effort is a deposit into your future.",
+        rep: "Protect 30 uninterrupted minutes today purely for your health, clarity, or personal craft."
+      },
+      {
+        part: "Part II • Relentless Work & Process",
+        num: "07",
+        title: "Outwork Yesterday, Not Others",
+        maxim: "The only scoreboard that matters compares who you are tonight to who you were when you woke up this morning.",
+        reflection: "Comparing your behind-the-scenes struggle to everyone else's highlight reel will drain your spirit fast. Everybody walks a different road on a different clock. Aim for a 1% improvement in how you treat yourself today.",
+        rep: "Before bed tonight, name one tiny way you showed more patience or discipline than yesterday."
+      },
+      {
+        part: "Part II • Relentless Work & Process",
+        num: "08",
+        title: "Master the Boring Fundamentals",
+        maxim: "Flashy moves win highlights, but basic fundamentals—footwork, balance, and discipline—win championships.",
+        reflection: "When life feels chaotic, we often search for dramatic rescues. Yet stability almost always returns through simple fundamentals: real sleep, drinking water, moving your body, and keeping your word to yourself. Return to the basics.",
+        rep: "Audit your core basics today—sleep, hydration, nutrition, movement—and upgrade the weakest one tonight."
+      },
+      {
+        part: "Part II • Relentless Work & Process",
+        num: "09",
+        title: "Commitment Over Convenience",
+        maxim: "Casual interest quits the moment energy drops; genuine commitment stays locked in regardless of mood.",
+        reflection: "During tough stretches, motivation will disappear on you. That is normal. Discipline is the bridge that carries you across the days when you feel empty. You follow through not because you feel inspired, but because your self-respect matters.",
+        rep: "Keep one non-negotiable promise to yourself today, even if it is small."
+      },
+      {
+        part: "Part II • Relentless Work & Process",
+        num: "10",
+        title: "Rest at the End, Not in the Middle",
+        maxim: "Do not celebrate surviving the first quarter while three quarters remain; stay locked in until solid ground.",
+        reflection: "The moment a tiny bit of relief arrives, it is tempting to drop the very habits that kept you afloat. Honor the progress you have made, take a steady breath, and keep your hands on the wheel until the storm is truly behind you.",
+        rep: "Identify one healthy habit that has been helping you lately and commit to keeping it going all week."
+      },
+
+      // PART III: MASTERING DOUBT & PRESSURE (Pages 14 - 18)
+      {
+        part: "Part III • Mastering Doubt & Pressure",
+        num: "11",
+        title: "Doubt Is Just Background Noise",
+        maxim: "Never hand strangers—or temporary moods—the remote control to your inner peace.",
+        reflection: "People watching from the sidelines rarely understand the weight you are carrying. Even your own tired mind will whisper doubts when you are stressed. Turn down the volume on outside chatter and anchor yourself in what you know is true.",
+        rep: "Mute or step away from one source of social media or draining noise for the next 24 hours."
+      },
+      {
+        part: "Part III • Mastering Doubt & Pressure",
+        num: "12",
+        title: "Walk Straight Toward Fear",
+        maxim: "Anxiety grows in the shadows of avoidance; clarity arrives the second you confront what scares you.",
+        reflection: "Postponing hard conversations, unopened messages, or difficult truths charges massive mental interest. When you finally face a problem head-on, the monster shrinks down to its real, manageable size.",
+        rep: "Tackle the single task or conversation you have been avoiding most within the next two hours."
+      },
+      {
+        part: "Part III • Mastering Doubt & Pressure",
+        num: "13",
+        title: "Slow Your Heartbeat Down",
+        maxim: "When the arena grows loudest and the clock winds down, calm composure beats frantic panic every time.",
+        reflection: "Panic narrows your vision and forces rushed choices. Composure widens your awareness so you can see exits that panicked people miss. Calmness is a physical skill—slow your breath, drop your shoulders, and focus only on the next step.",
+        rep: "Take two full minutes right now for slow breathing: 4 seconds in, 4 hold, 4 out, 4 hold."
+      },
+      {
+        part: "Part III • Mastering Doubt & Pressure",
+        num: "14",
+        title: "Turn Loneliness into Solitude",
+        maxim: "Walking uphill alone feels like isolation until you realize the climb is building unshakable self-reliance.",
+        reflection: "Hard seasons often reveal who truly shows up, and that realization can sting. Yet there is a difference between feeling forgotten and being fortified. Quiet seasons give you space to hear your own intuition clearly again.",
+        rep: "Spend 15 phone-free minutes today simply sitting quietly with your thoughts or a notebook."
+      },
+      {
+        part: "Part III • Mastering Doubt & Pressure",
+        num: "15",
+        title: "Own Your Next Move",
+        maxim: "Blaming circumstances traps you as a spectator; owning your response puts the steering wheel back in your hands.",
+        reflection: "You did not choose every obstacle in front of you, and some things are genuinely unfair. Still, your recovery belongs to you. The moment you drop excuses and claim full authorship of your next move, your strength returns.",
+        rep: "Catch one 'I can't because...' thought today and rewrite it into 'My next smart move is...'"
+      },
+
+      // PART IV: RESILIENCE & THE COMEBACK (Pages 19 - 23)
+      {
+        part: "Part IV • Resilience & The Comeback",
+        num: "16",
+        title: "Adapt Your Game",
+        maxim: "When an injury takes away your speed, you sharpen your footwork; when one door closes, you master a new angle.",
+        reflection: "Plans break and seasons shift. Rigid things snap under pressure, while adaptable people pivot and discover skills they never knew they had. Ask yourself what new strength this limitation is inviting you to build.",
+        rep: "Write down one old routine that isn't working anymore and try a fresh approach today."
+      },
+      {
+        part: "Part IV • Resilience & The Comeback",
+        num: "17",
+        title: "Stay a Relentless Student",
+        maxim: "Pride pretends to have every answer; wisdom stays curious enough to ask for help and learn new ways.",
+        reflection: "You do not have to carry everything alone or know every answer right now. Asking a trusted friend, mentor, or professional for perspective is not weakness—it is how champions accelerate their comeback.",
+        rep: "Reach out to one person you trust today—just to talk honestly or ask for advice."
+      },
+      {
+        part: "Part IV • Resilience & The Comeback",
+        num: "18",
+        title: "Tighten the Small Details",
+        maxim: "Big comebacks rarely come from one giant leap; they come from tightening a dozen small daily screws.",
+        reflection: "How you start your morning, how you talk to yourself when you make a mistake, and how you wind down at night compound quietly. Fixing two small leaks in your routine can restore huge amounts of energy.",
+        rep: "Set out your clothes, water, and top priority tonight so tomorrow starts with zero friction."
+      },
+      {
+        part: "Part IV • Resilience & The Comeback",
+        num: "19",
+        title: "See the Comeback First",
+        maxim: "Every reality you build in the physical world must first be pictured clearly inside your own mind.",
+        reflection: "Hard times shrink your horizon until all you see are immediate problems. Take three quiet minutes to picture yourself six months from now—standing tall, peaceful, and proud of how you handled this chapter.",
+        rep: "Close your eyes for 60 seconds and vividly picture yourself walking through this storm with dignity."
+      },
+      {
+        part: "Part IV • Resilience & The Comeback",
+        num: "20",
+        title: "Toughness Includes Recovery",
+        maxim: "Refusing to quit means never surrendering your spirit—while wisdom means caring for your body so you last.",
+        reflection: "Real resilience is not reckless burnout. Even the fiercest competitors prioritize sleep, healing, and recovery so they can show up strong tomorrow. Give yourself permission to rest without guilt.",
+        rep: "Step away from screens and obligations for one full hour of genuine rest tonight."
+      },
+
+      // PART V: LEGACY & DAILY STANDARDS (Pages 24 - 28)
+      {
+        part: "Part V • Legacy & Daily Standards",
+        num: "21",
+        title: "Lift Someone While You Climb",
+        maxim: "True strength is measured not only by how high you rise, but by who finds courage because you refused to fold.",
+        reflection: "One of the fastest ways to lighten your own heavy chest is to encourage someone else. Even while you are rebuilding, a sincere text or kind word reminds you of your own value and purpose.",
+        rep: "Send a genuine message of appreciation or encouragement to one friend today."
+      },
+      {
+        part: "Part V • Legacy & Daily Standards",
+        num: "22",
+        title: "Protect Your Joy",
+        maxim: "Intensity without gratitude turns into exhaustion; remember the simple things that make life worth living.",
+        reflection: "You do not have to wait until every problem is solved to enjoy a good cup of coffee, a song you love, sunlight, or a laugh with a friend. Joy is not the prize at the finish line—it is the oxygen for the climb.",
+        rep: "Name three small things you genuinely appreciated today, no matter how ordinary."
+      },
+      {
+        part: "Part V • Legacy & Daily Standards",
+        num: "23",
+        title: "Scars Are Proof You Survived",
+        maxim: "Every scar you carry is evidence that life threw its hardest punch—and you are still standing.",
+        reflection: "There is zero shame in bearing marks from hard battles. You are not broken; you are battle-tested. One day, the exact chapter you are surviving right now will help someone else survive theirs.",
+        rep: "Speak to yourself today with the exact loyalty and kindness you would offer your best friend."
+      },
+      {
+        part: "Part V • Legacy & Daily Standards",
+        num: "24",
+        title: "The Fourth Quarter Is Yours",
+        maxim: "Yesterday's scoreboard is locked in history, but the pen for the fourth quarter is resting right in your hand.",
+        reflection: "Nothing requires the ending of your story to look like the middle. Great comebacks are built one possession, one decision, and one honest day at a time. You only have to author what happens next.",
+        rep: "Write down one clear intention for who you want to be over the next 30 days."
+      },
+      {
+        part: "Part V • Legacy & Daily Standards",
+        num: "25",
+        title: "Never Surrender Your Fire",
+        maxim: "As long as breath remains in your lungs and purpose burns in your chest, the game is never over.",
+        reflection: "Circumstances can test you, delay you, and reshape your plans, yet they can never extinguish your spirit unless you let them. Keep showing up. Your strongest chapters are still ahead of you.",
+        rep: "Take a deep breath, stand tall, and mark Day 1 on the Grit Tracker on Page 30."
+      }
+    ];
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (CURRENT PAGE, CUSTOM DEDICATION, 30-DAY TRACKER)
+    // =========================================================================
+
+    const STORAGE_KEYS = {
+      PAGE: "mamba_reader_page_v1",
+      DEDICATION_NAME: "mamba_reader_friend_name_v1",
+      DEDICATION_NOTE: "mamba_reader_friend_note_v1",
+      TRACKER: "mamba_reader_tracker_v1"
+    };
+
+    const TOTAL_PAGES = 30;
+    let currentPage = parseInt(localStorage.getItem(STORAGE_KEYS.PAGE) || "1", 10);
+    if (isNaN(currentPage) || currentPage < 1 || currentPage > TOTAL_PAGES) currentPage = 1;
+
+    let isEditingDedication = false;
+    let friendName = localStorage.getItem(STORAGE_KEYS.DEDICATION_NAME) || "My Friend";
+    let friendNote = localStorage.getItem(STORAGE_KEYS.DEDICATION_NOTE) ||
+      "When life hits hard, it is easy to feel trapped inside your own head. You do not have to have everything figured out today, and you do not have to pretend the storm isn't heavy. I put this pocket book together so whenever the weight feels like too much, you can tap through a few pages and remember how strong you really are. One breath, one step, one day at a time—I'm always in your corner.";
+
+    let completedDays = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRACKER) || "[]");
+      if (Array.isArray(saved)) completedDays = saved;
+    } catch (e) {
+      completedDays = [];
+    }
+
+    // =========================================================================
+    // 3. DOM REFERENCES & HELPER FUNCTIONS
+    // =========================================================================
+
+    const pageStage = document.getElementById("page-stage");
+    const pageViewport = document.getElementById("page-viewport");
+    const progressBar = document.getElementById("progress-bar");
+    const headerChapterLabel = document.getElementById("header-chapter-label");
+    const headerPageCounter = document.getElementById("header-page-counter");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnTocTop = document.getElementById("btn-toc-top");
+    const btnTocBottom = document.getElementById("btn-toc-bottom");
+    const btnCloseToc = document.getElementById("btn-close-toc");
+    const tocDrawer = document.getElementById("toc-drawer");
+    const tocDrawerList = document.getElementById("toc-drawer-list");
+    const flashLeft = document.getElementById("flash-left");
+    const flashRight = document.getElementById("flash-right");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function triggerTapFlash(side) {
+      const el = side === "left" ? flashLeft : flashRight;
+      if (!el) return;
+      el.style.opacity = "1";
+      setTimeout(() => {
+        el.style.opacity = "0";
+      }, 180);
+    }
+
+    // =========================================================================
+    // 4. PAGE RENDERERS (PAGES 1 TO 30)
+    // =========================================================================
+
+    function getPageMeta(pageNum) {
+      if (pageNum === 1) return { label: "Cover" };
+      if (pageNum === 2) return { label: "Dedication" };
+      if (pageNum === 3) return { label: "Contents" };
+      if (pageNum >= 4 && pageNum <= 28) {
+        const p = PRINCIPLES[pageNum - 4];
+        return { label: `Principle ${p.num} of 25` };
+      }
+      if (pageNum === 29) return { label: "Control Matrix" };
+      return { label: "30-Day Tracker" };
+    }
+
+    function renderCoverPage() {
+      return `
+        <div class="mamba-scales flex-1 rounded-3xl border border-zinc-800/90 p-6 flex flex-col justify-between relative overflow-hidden shadow-inner">
+          <!-- Decorative Gold Corner Accents -->
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#552583]/30 border border-[#FDB927]/30 text-[#FDB927] text-[10px] font-bold tracking-[0.2em] uppercase">
+              Pocket Edition
+            </span>
+            <span class="text-xs font-mono text-zinc-500">24 • 08</span>
+          </div>
+
+          <!-- Center Emblem & Title -->
+          <div class="my-auto py-4">
+            <div class="w-12 h-1 bg-gradient-to-r from-[#FDB927] to-[#552583] rounded-full mb-5"></div>
+            <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#FDB927] mb-2">
+              Resilience • Discipline • Grit
+            </p>
+            <h1 class="gold-foil text-4xl font-black tracking-tight leading-[1.08] mb-4">
+              THE MAMBA<br/>MENTALITY
+            </h1>
+            <p class="text-[17px] leading-relaxed text-zinc-300 font-normal">
+              A Pocket Mindset Handbook for Storms, Setbacks, and Rising Back Up.
+            </p>
+          </div>
+
+          <!-- Bottom Tap Prompt -->
+          <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">Interactive Flipbook</p>
+              <p class="text-sm text-zinc-200 font-medium">Tap right side to turn page</p>
+            </div>
+            <div class="nudge-right w-10 h-10 rounded-full bg-[#FDB927] text-black flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDedicationPage() {
+      if (isEditingDedication) {
+        return `
+          <div class="flex-1 flex flex-col justify-between py-1">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FDB927]">Personalize Before Sending</span>
+                <button id="btn-save-dedication" type="button" class="px-3.5 py-1.5 rounded-full bg-[#FDB927] text-black text-xs font-bold shadow active:scale-95 transition">
+                  Save Note
+                </button>
+              </div>
+              <h2 class="text-2xl font-bold text-white mb-4">Edit Dedication</h2>
+
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" for="input-friend-name">
+                Friend's Name
+              </label>
+              <input id="input-friend-name" type="text" value="${escapeHtml(friendName)}" placeholder="e.g., Alex"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#16161D] border border-zinc-700 text-white text-base mb-4 focus:outline-none focus:border-[#FDB927]" />
+
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" for="input-friend-note">
+                Your Message
+              </label>
+              <textarea id="input-friend-note" rows="7"
+                class="w-full px-3.5 py-3 rounded-xl bg-[#16161D] border border-zinc-700 text-zinc-100 text-[15px] leading-relaxed focus:outline-none focus:border-[#FDB927]">${escapeHtml(friendNote)}</textarea>
+            </div>
+
+            <p class="text-xs text-zinc-500 mt-3">
+              Tip: Save your note, then share this page or screenshot it for your friend.
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDB927]">Dedication</span>
+              <button id="btn-edit-dedication" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700/80 text-zinc-300 hover:text-[#FDB927] text-xs font-medium active:scale-95 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                <span>Personalize</span>
+              </button>
+            </div>
+
+            <h2 class="text-[26px] font-bold text-white leading-tight mb-5">
+              For <span class="text-[#FDB927]">${escapeHtml(friendName)}</span>,
+            </h2>
+
+            <div class="p-5 rounded-2xl bg-[#141419] border border-zinc-800/90 border-l-4 border-l-[#FDB927] shadow-lg">
+              <p class="text-[17px] leading-[1.65] text-zinc-200 whitespace-pre-line">${escapeHtml(friendNote)}</p>
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between text-xs text-zinc-500">
+            <span>Tap right to open Contents</span>
+            <span class="text-[#FDB927] font-semibold">Page 02 →</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTocPage() {
+      const parts = [
+        { title: "Part I: Embracing the Storm", range: "Principles 01–05", startPage: 4 },
+        { title: "Part II: Relentless Work & Process", range: "Principles 06–10", startPage: 9 },
+        { title: "Part III: Mastering Doubt & Pressure", range: "Principles 11–15", startPage: 14 },
+        { title: "Part IV: Resilience & The Comeback", range: "Principles 16–20", startPage: 19 },
+        { title: "Part V: Legacy & Daily Standards", range: "Principles 21–25", startPage: 24 },
+        { title: "The Control Matrix", range: "Release vs. Command", startPage: 29 },
+        { title: "30-Day Mamba Grit Tracker", range: "Interactive Daily Check-In", startPage: 30 }
+      ];
+
+      const itemsHtml = parts.map(item => `
+        <button type="button" data-jump-page="${item.startPage}"
+          class="w-full text-left p-3.5 rounded-2xl bg-[#141419] hover:bg-[#1B1B22] border border-zinc-800/90 hover:border-[#FDB927]/50 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+          <div>
+            <p class="text-[15px] font-bold text-white leading-snug">${item.title}</p>
+            <p class="text-xs text-zinc-400 mt-0.5">${item.range}</p>
+          </div>
+          <span class="shrink-0 font-mono text-xs font-bold text-[#FDB927] bg-[#552583]/30 border border-[#552583]/60 px-2.5 py-1 rounded-lg">
+            P.${String(item.startPage).padStart(2, "0")}
+          </span>
+        </button>
+      `).join("");
+
+      return `
+        <div class="flex-1 flex flex-col justify-between py-1">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDB927]">Roadmap</span>
+            <h2 class="text-[26px] font-bold text-white mt-1 mb-1">Table of Contents</h2>
+            <p class="text-sm text-zinc-400 mb-4">Tap any chapter to jump straight in, or tap edges to flip page by page.</p>
+
+            <div class="space-y-2.5">
+              ${itemsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrinciplePage(pageNum) {
+      const p = PRINCIPLES[pageNum - 4];
+      return `
+        <article class="flex-1 flex flex-col justify-between py-1">
+          <div>
+            <!-- Part & Principle Pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#552583]/25 border border-[#552583]/60 mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FDB927]"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-200">${p.part}</span>
+            </div>
+
+            <!-- Principle Number + Headline -->
+            <div class="flex items-baseline gap-2.5 mb-3">
+              <span class="font-mono text-sm font-bold text-[#FDB927]">#${p.num}</span>
+              <h2 class="text-[25px] font-extrabold text-white leading-[1.18] tracking-tight">${p.title}</h2>
+            </div>
+
+            <!-- Core Mamba Maxim Callout -->
+            <blockquote class="p-4 rounded-2xl bg-gradient-to-br from-[#191522] to-[#121217] border border-[#552583]/50 border-l-4 border-l-[#FDB927] mb-4 shadow-md">
+              <p class="text-[16.5px] font-semibold italic leading-[1.5] text-[#FFF6D6]">
+                “${p.maxim}”
+              </p>
+            </blockquote>
+
+            <!-- Supportive Reflection for Tough Times -->
+            <p class="text-[16.5px] leading-[1.65] text-zinc-300">
+              ${p.reflection}
+            </p>
+          </div>
+
+          <!-- Highlighted Micro-Action Rep Box -->
+          <div class="mt-4 p-4 rounded-2xl bg-[#141419] border border-zinc-800/90">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="text-[#FDB927] text-xs font-black tracking-widest uppercase">⚡ Today's Rep</span>
+            </div>
+            <p class="text-[14.5px] leading-[1.5] text-zinc-200 font-medium">
+              ${p.rep}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderControlMatrixPage() {
+      return `
+        <div class="flex-1 flex flex-col justify-between py-1">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDB927]">Mental Reset Tool</span>
+            <h2 class="text-[25px] font-bold text-white mt-1 mb-1.5">The Control Matrix</h2>
+            <p class="text-sm text-zinc-400 mb-4 leading-relaxed">
+              Stress multiplies when you fight battles outside your hands. Draw a hard line right here:
+            </p>
+
+            <div class="grid grid-cols-1 gap-3.5">
+              <!-- Command Column -->
+              <div class="p-4 rounded-2xl bg-gradient-to-br from-[#191522] to-[#131318] border border-[#FDB927]/40">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-black uppercase tracking-widest text-[#FDB927]">✓ 100% In Your Command</span>
+                  <span class="text-[11px] text-zinc-400">Invest Energy</span>
+                </div>
+                <ul class="space-y-2 text-[15px] text-zinc-100">
+                  <li class="flex items-start gap-2"><span class="text-[#FDB927] font-bold">•</span><span>Your effort, attitude, and daily standards</span></li>
+                  <li class="flex items-start gap-2"><span class="text-[#FDB927] font-bold">•</span><span>How you breathe and respond under stress</span></li>
+                  <li class="flex items-start gap-2"><span class="text-[#FDB927] font-bold">•</span><span>The boundaries you set to protect your peace</span></li>
+                  <li class="flex items-start gap-2"><span class="text-[#FDB927] font-bold">•</span><span>Refusing to quit on yourself today</span></li>
+                </ul>
+              </div>
+
+              <!-- Release Column -->
+              <div class="p-4 rounded-2xl bg-[#131318] border border-zinc-800">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-black uppercase tracking-widest text-zinc-400">✕ Outside Your Control</span>
+                  <span class="text-[11px] text-zinc-500">Release Weight</span>
+                </div>
+                <ul class="space-y-2 text-[15px] text-zinc-400">
+                  <li class="flex items-start gap-2"><span class="text-zinc-600 font-bold">•</span><span>Other people's opinions, moods, or choices</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-600 font-bold">•</span><span>Yesterday's mistakes or closed doors</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-600 font-bold">•</span><span>The exact calendar date your breakthrough arrives</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrackerPage() {
+      const tilesHtml = Array.from({ length: 30 }, (_, idx) => {
+        const day = idx + 1;
+        const done = completedDays.includes(day);
+        return `
+          <button type="button" data-toggle-day="${day}"
+            class="aspect-square rounded-xl border flex flex-col items-center justify-center font-mono text-sm font-bold transition active:scale-90 ${
+              done
+                ? "bg-[#FDB927] border-[#FDB927] text-black shadow-[0_0_14px_rgba(253,185,39,0.35)]"
+                : "bg-[#141419] border-zinc-800 text-zinc-300 hover:border-zinc-600"
+            }" aria-label="Day ${day} ${done ? 'Completed' : 'Incomplete'}">
+            <span>${String(day).padStart(2, "0")}</span>
+            <span class="text-[10px] leading-none mt-0.5">${done ? "✓" : "·"}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDB927]">Daily Accountability</span>
+              <span class="text-xs font-mono font-bold text-[#FDB927]">${completedDays.length} / 30 Days</span>
+            </div>
+            <h2 class="text-[24px] font-bold text-white mt-1 mb-1">30-Day Mamba Grit Tracker</h2>
+            <p class="text-xs text-zinc-400 mb-3.5 leading-relaxed">
+              Tap a tile each day you show up, complete one rep, and refuse to quit. Saved automatically on this phone.
+            </p>
+
+            <!-- 5x6 Touch-Friendly Grid -->
+            <div class="grid grid-cols-5 gap-2">
+              ${tilesHtml}
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+            <p class="text-xs text-zinc-400 italic">“One day at a time, you are rising.”</p>
+            <button id="btn-reset-tracker" type="button" class="text-[11px] text-zinc-500 hover:text-zinc-300 underline">
+              Reset
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDER CONTROLLER
+    // =========================================================================
+
+    function renderCurrentPage(direction = "none") {
+      localStorage.setItem(STORAGE_KEYS.PAGE, String(currentPage));
+
+      const meta = getPageMeta(currentPage);
+      headerChapterLabel.textContent = meta.label;
+      headerPageCounter.textContent = `${String(currentPage).padStart(2, "0")} / ${TOTAL_PAGES}`;
+      progressBar.style.width = `${(currentPage / TOTAL_PAGES) * 100}%`;
+
+      btnPrev.disabled = currentPage <= 1;
+      btnNext.disabled = currentPage >= TOTAL_PAGES;
+
+      let html = "";
+      if (currentPage === 1) html = renderCoverPage();
+      else if (currentPage === 2) html = renderDedicationPage();
+      else if (currentPage === 3) html = renderTocPage();
+      else if (currentPage >= 4 && currentPage <= 28) html = renderPrinciplePage(currentPage);
+      else if (currentPage === 29) html = renderControlMatrixPage();
+      else html = renderTrackerPage();
+
+      pageStage.innerHTML = html;
+      pageStage.scrollTop = 0;
+
+      // Apply directional slide animation
+      pageStage.classList.remove("anim-next", "anim-prev");
+      void pageStage.offsetWidth; // Force reflow
+      if (direction === "next") pageStage.classList.add("anim-next");
+      if (direction === "prev") pageStage.classList.add("anim-prev");
+
+      bindPageSpecificEvents();
+    }
+
+    function goToPage(targetPage, direction = "next") {
+      const clamped = Math.max(1, Math.min(TOTAL_PAGES, targetPage));
+      if (clamped === currentPage && direction !== "none") return;
+      isEditingDedication = false;
+      const dir = clamped > currentPage ? "next" : clamped < currentPage ? "prev" : direction;
+      currentPage = clamped;
+      renderCurrentPage(dir);
+    }
+
+    function nextPage() {
+      if (isEditingDedication) return;
+      if (currentPage < TOTAL_PAGES) {
+        triggerTapFlash("right");
+        goToPage(currentPage + 1, "next");
+      }
+    }
+
+    function prevPage() {
+      if (isEditingDedication) return;
+      if (currentPage > 1) {
+        triggerTapFlash("left");
+        goToPage(currentPage - 1, "prev");
+      }
+    }
+
+    function bindPageSpecificEvents() {
+      // Dedication edit / save controls
+      const btnEdit = document.getElementById("btn-edit-dedication");
+      if (btnEdit) {
+        btnEdit.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isEditingDedication = true;
+          renderCurrentPage("none");
+        });
+      }
+
+      const btnSave = document.getElementById("btn-save-dedication");
+      if (btnSave) {
+        btnSave.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const nameInput = document.getElementById("input-friend-name");
+          const noteInput = document.getElementById("input-friend-note");
+          if (nameInput && nameInput.value.trim()) {
+            friendName = nameInput.value.trim();
+            localStorage.setItem(STORAGE_KEYS.DEDICATION_NAME, friendName);
+          }
+          if (noteInput && noteInput.value.trim()) {
+            friendNote = noteInput.value.trim();
+            localStorage.setItem(STORAGE_KEYS.DEDICATION_NOTE, friendNote);
+          }
+          isEditingDedication = false;
+          renderCurrentPage("none");
+        });
+      }
+
+      // Table of contents jump buttons
+      pageStage.querySelectorAll("[data-jump-page]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const target = parseInt(btn.getAttribute("data-jump-page"), 10);
+          goToPage(target, "next");
+        });
+      });
+
+      // 30-Day Grit Tracker toggles
+      pageStage.querySelectorAll("[data-toggle-day]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const day = parseInt(btn.getAttribute("data-toggle-day"), 10);
+          if (completedDays.includes(day)) {
+            completedDays = completedDays.filter((d) => d !== day);
+          } else {
+            completedDays.push(day);
+          }
+          localStorage.setItem(STORAGE_KEYS.TRACKER, JSON.stringify(completedDays));
+          renderCurrentPage("none");
+        });
+      });
+
+      const btnReset = document.getElementById("btn-reset-tracker");
+      if (btnReset) {
+        btnReset.addEventListener("click", (e) => {
+          e.stopPropagation();
+          completedDays = [];
+          localStorage.setItem(STORAGE_KEYS.TRACKER, JSON.stringify(completedDays));
+          renderCurrentPage("none");
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. TAP-TO-TURN, SWIPE & KEYBOARD INTERACTION HANDLERS
+    // =========================================================================
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+
+    pageViewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    }, { passive: true });
+
+    pageViewport.addEventListener("touchend", (e) => {
+      if (isEditingDedication) return;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      const elapsed = Date.now() - touchStartTime;
+
+      // Ignore interactive controls (buttons, inputs, textareas)
+      if (e.target.closest("button, input, textarea, a")) return;
+
+      // Horizontal swipe detection
+      if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3 && elapsed < 600) {
+        if (deltaX < 0) nextPage();
+        else prevPage();
+        return;
+      }
+
+      // Crisp tap detection (left 38% goes back, right 62% advances forward)
+      if (Math.abs(deltaX) < 12 && Math.abs(deltaY) < 12 && elapsed < 350) {
+        const rect = pageViewport.getBoundingClientRect();
+        const relativeX = touchEndX - rect.left;
+        if (relativeX < rect.width * 0.38) {
+          prevPage();
+        } else {
+          nextPage();
+        }
+      }
+    }, { passive: true });
+
+    // Desktop / pointer click support for tap-to-turn zones
+    pageViewport.addEventListener("click", (e) => {
+      if (isEditingDedication) return;
+      // Ignore synthetic clicks immediately following touch events
+      if (Date.now() - touchStartTime < 450) return;
+      if (e.target.closest("button, input, textarea, a")) return;
+
+      const rect = pageViewport.getBoundingClientRect();
+      const relativeX = e.clientX - rect.left;
+      if (relativeX < rect.width * 0.38) {
+        prevPage();
+      } else {
+        nextPage();
+      }
+    });
+
+    // Bottom & Header Button Controls
+    btnPrev.addEventListener("click", prevPage);
+    btnNext.addEventListener("click", nextPage);
+
+    // Table of Contents Drawer
+    function buildTocDrawer() {
+      const entries = [
+        { page: 1, tag: "Cover", title: "The Mamba Mentality" },
+        { page: 2, tag: "Note", title: `Dedication for ${friendName}` },
+        { page: 3, tag: "Index", title: "Table of Contents" },
+        ...PRINCIPLES.map((p, idx) => ({
+          page: idx + 4,
+          tag: `#${p.num}`,
+          title: p.title
+        })),
+        { page: 29, tag: "Tool", title: "The Control Matrix" },
+        { page: 30, tag: "Habit", title: "30-Day Mamba Grit Tracker" }
+      ];
+
+      tocDrawerList.innerHTML = entries.map((entry) => {
+        const isCurrent = entry.page === currentPage;
+        return `
+          <button type="button" data-drawer-page="${entry.page}"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 transition ${
+              isCurrent
+                ? "bg-[#552583]/35 border border-[#FDB927]/60 text-white"
+                : "bg-zinc-900/70 hover:bg-zinc-800/90 border border-transparent text-zinc-300"
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-xs font-bold ${isCurrent ? "text-[#FDB927]" : "text-zinc-500"} w-11 shrink-0">
+                ${entry.tag}
+              </span>
+              <span class="text-sm font-medium truncate">${escapeHtml(entry.title)}</span>
+            </div>
+            <span class="font-mono text-[11px] text-zinc-500 shrink-0">P.${String(entry.page).padStart(2, "0")}</span>
+          </button>
+        `;
+      }).join("");
+
+      tocDrawerList.querySelectorAll("[data-drawer-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = parseInt(btn.getAttribute("data-drawer-page"), 10);
+          closeTocDrawer();
+          goToPage(target, target >= currentPage ? "next" : "prev");
+        });
+      });
+    }
+
+    function openTocDrawer() {
+      buildTocDrawer();
+      tocDrawer.classList.remove("hidden");
+    }
+
+    function closeTocDrawer() {
+      tocDrawer.classList.add("hidden");
+    }
+
+    btnTocTop.addEventListener("click", openTocDrawer);
+    btnTocBottom.addEventListener("click", openTocDrawer);
+    btnCloseToc.addEventListener("click", closeTocDrawer);
+    tocDrawer.addEventListener("click", (e) => {
+      if (e.target === tocDrawer) closeTocDrawer();
+    });
+
+    // Keyboard arrow support
+    document.addEventListener("keydown", (e) => {
+      if (isEditingDedication) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        nextPage();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevPage();
+      } else if (e.key === "Escape") {
+        closeTocDrawer();
+      }
+    });
+
+    // Initialize reader on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCurrentPage("none");
+    });
+  </script>
+</body>
+</html>
